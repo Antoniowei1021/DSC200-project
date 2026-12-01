@@ -75,7 +75,21 @@ No API key or new collection is needed. The analysis verifies the frozen snapsho
 
 Derived databases are ignored by Git and can be recreated from the committed snapshot. The primary analysis retains all 2,690 listings. Only 2,605 have valid area for price-per-square-foot statistics. All unusual observations are retained with flags. Values are advertised listing prices; the room-versus-entire-unit basis has not been verified.
 
-Member B can read `analysis_listings` or import the preparation helpers in `src/ucsd_rentals/data.py`. The current pipeline does not implement the planned user filters or replace Member B's requirements/diagrams or Member C's functional testing.
+Member B's filtering MVP is implemented in `src/ucsd_rentals/filtering.py` and `scripts/filter_listings.py`; see [README_MVP.md](README_MVP.md). Requirements and three UML diagrams are in `docs/`, and the test suite includes Member C's functional tests.
+
+## Project website
+
+The [UCSD Rental Atlas website](website/README.md) presents the frozen dataset,
+bedroom and distance comparisons, and interactive filters with CSV export.
+The page contains 2,690 records from the same snapshot; it does not call RentCast.
+
+```bash
+python3 website/build_data.py
+python3 -m http.server 8765 --directory website/dist
+```
+
+Open http://localhost:8765. The self-contained `website/dist/` folder can be
+served by a static host. AI assisted the website implementation and validation.
 
 ## Collection and completeness
 
