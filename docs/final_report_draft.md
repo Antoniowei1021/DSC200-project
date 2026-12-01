@@ -24,16 +24,17 @@ All **23 unit/functional tests** passed locally. They include hand-calculable su
 
 ## Measured scaling and performance budget
 
-The local Python 3.12 benchmark measures loading, preparation, three grouped summaries, filtering, and SQLite/JSON/CSV export. Each size uses five timed fresh processes after one excluded warm-up. The 2,690-row baseline is real; larger inputs repeat its rows with distinct synthetic IDs. Imports, input construction, plotting and API requests are excluded, and filesystem caches may be warm. RSS is the worker's whole-process memory high-water mark. The table reports median stage-sum runtime and maximum observed RSS; raw repetitions and all stage times are committed.
+The local Python 3.12.14 benchmark ran on macOS/arm64 (10 logical CPUs). It measures loading, preparation, three grouped summaries, filtering, and SQLite/JSON/CSV export. Each size uses five timed fresh processes after one excluded warm-up. The 100-, 500- and 1,000-row inputs are fixed-seed real subsamples; 2,690 is the full snapshot; larger inputs replicate its rows with synthetic unique IDs. Imports, input construction, plotting and network are excluded; filesystem caches may be warm. Selected median times and maximum process RSS follow; all seven sizes and raw repetitions are committed.
 
 | Records | Total seconds | Filter seconds | Peak RSS (MiB) | Input |
 |---:|---:|---:|---:|---|
-| 2,690 | 0.0599 | 0.0008 | 87.5 | Original snapshot |
-| 5,380 | 0.0894 | 0.0010 | 107.8 | 2x synthetic |
-| 13,450 | 0.1937 | 0.0013 | 150.8 | 5x synthetic |
-| 26,900 | 0.3389 | 0.0018 | 225.7 | 10x synthetic |
+| 100 | 0.0260 | 0.0006 | 68.6 | Real subsample |
+| 500 | 0.0310 | 0.0006 | 70.7 | Real subsample |
+| 1,000 | 0.0363 | 0.0006 | 75.6 | Real subsample |
+| 2,690 | 0.0562 | 0.0007 | 87.8 | Original snapshot |
+| 26,900 | 0.3331 | 0.0017 | 229.3 | 10x synthetic |
 
-The M2 repository spec had no numeric performance budget. Before these M3 measurements, we set targets of under 5 seconds for baseline processing, under 0.1 seconds for baseline filtering, and under 15 seconds / 512 MiB at 10x. **All four targets were met locally.** At 10x, export was the largest measured stage (about 0.194 seconds). Total time grew about 5.7x and peak RSS about 2.6x for 10x more rows. This is finite-range evidence, not proof of asymptotic complexity: scans/filtering are approximately linear, while quantiles, ordering and index creation may require sorting. Larger deployments should consider chunked export or indexed database queries. CI records separate machine-dependent timings.
+The M2 repository spec had no numeric performance budget. Before these M3 measurements, we set targets of under 5 seconds for baseline processing, under 0.1 seconds for baseline filtering, and under 15 seconds / 512 MiB at 10x. **All four targets were met locally.** At 10x, export was the largest measured stage (0.191 seconds). Time grew 5.9x and peak RSS 2.6x for 10x more rows. Small inputs show fixed preparation/grouping overhead. These measurements are not proof of asymptotic complexity: scans/filtering are approximately linear; quantiles, ordering and indexes may require sorting. Larger workloads could use chunked export or indexed queries. CI retains separate machine-dependent results.
 
 ## Scope changes, trade-offs and reproducibility
 

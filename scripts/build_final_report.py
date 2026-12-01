@@ -40,7 +40,7 @@ def main():
             table=Table(rows,colWidths=widths,hAlign='LEFT',repeatRows=1)
             table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#eaf0f3')),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,0),.6,colors.HexColor('#91a6b3')),('LINEBELOW',(0,1),(-1,-1),.3,colors.HexColor('#d9e0e5')),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
             story.extend([table,Spacer(1,7)]);continue
-        story.append(Paragraph(inline(' '.join(block.splitlines())),styles['BodyM3']))
+        story.append(Paragraph('<br/>'.join(inline(line) for line in block.splitlines()) if '  \n' in block else inline(' '.join(block.splitlines())),styles['BodyM3']))
     def footer(canvas,doc):
         canvas.setStrokeColor(colors.HexColor('#ccd6dc'));canvas.line(54,43,558,43)
         canvas.setFont('Helvetica',8);canvas.setFillColor(colors.HexColor('#596871'))

@@ -63,19 +63,25 @@ def main():
     all_results=[]
     with tempfile.TemporaryDirectory() as folder:
         folder=Path(folder)
-        for factor in [1,2,5,10]:
-            if factor==1:
+        for size in [100,500,1000,len(source),len(source)*2,len(source)*5,len(source)*10]:
+            factor=size/len(source)
+            input_kind='subsample' if size<len(source) else ('original' if size==len(source) else 'synthetic')
+            if size==len(source):
                 database=SNAPSHOT
             else:
                 import pandas as pd
-                chunks=[]
-                for i in range(factor):
-                    frame=source.copy()
-                    frame['id']=frame['id']+f'__replica_{i}'
-                    chunks.append(frame)
-                database=folder/f'input_{factor}.sqlite'
+                if size<len(source):
+                    expanded=source.sample(n=size,random_state=200).sort_values('id').reset_index(drop=True)
+                else:
+                    chunks=[]
+                    for i in range(int(factor)):
+                        frame=source.copy()
+                        frame['id']=frame['id']+f'__replica_{i}'
+                        chunks.append(frame)
+                    expanded=pd.concat(chunks,ignore_index=True)
+                database=folder/f'input_{size}.sqlite'
                 with sqlite3.connect(database) as db:
-                    pd.concat(chunks,ignore_index=True).to_sql('listings',db,index=False)
+                    expanded.to_sql('listings',db,index=False)
                     db.execute('CREATE UNIQUE INDEX idx_input_id ON listings(id)')
             runs=[]
             # One excluded warm-up, then fresh processes for all timed repeats.
@@ -84,17 +90,18 @@ def main():
                 value=json.loads(result.stdout)
                 if repeat:runs.append(value)
             stats={name:{'median':statistics.median(r['seconds'][name] for r in runs),'min':min(r['seconds'][name] for r in runs),'max':max(r['seconds'][name] for r in runs)} for name in runs[0]['seconds']}
-            record={'factor':factor,'rows':len(source)*factor,'timings_seconds':stats,'peak_process_rss_mib':max(r['peak_process_rss_mib'] for r in runs),'runs':runs}
+            record={'factor':factor,'rows':size,'input_kind':input_kind,'sample_seed':200 if input_kind=='subsample' else None,'timings_seconds':stats,'peak_process_rss_mib':max(r['peak_process_rss_mib'] for r in runs),'runs':runs}
             all_results.append(record)
             print(f"{record['rows']:,} rows: total {stats['total']['median']:.4f}s, filter {stats['filter']['median']:.4f}s, peak RSS {record['peak_process_rss_mib']:.1f} MiB",flush=True)
-    baseline,largest=all_results[0],all_results[-1]
+    baseline=next(r for r in all_results if r['input_kind']=='original')
+    largest=all_results[-1]
     budget={
         'baseline_total_under_5_seconds':baseline['timings_seconds']['total']['median']<5,
         'baseline_filter_under_0_1_seconds':baseline['timings_seconds']['filter']['median']<0.1,
         '10x_total_under_15_seconds':largest['timings_seconds']['total']['median']<15,
         '10x_peak_rss_under_512_mib':largest['peak_process_rss_mib']<512,
     }
-    result={'measured_at_utc':datetime.now(timezone.utc).isoformat(),'python':platform.python_version(),'platform':platform.system(),'architecture':platform.machine(),'logical_cpus':os.cpu_count(),'packages':{p:importlib.metadata.version(p) for p in ['numpy','pandas']},'repeats':args.repeats,'method':'1x is the real snapshot; 2x/5x/10x repeat its rows with unique synthetic IDs. One excluded warm-up per size, fresh worker per repeat. Input construction and imports excluded; filesystem caches may be warm. Total sums load, preparation, 3 grouped summaries, filtering and SQLite/JSON/CSV export; plotting and network are excluded. RSS is whole-worker high-water memory, not incremental allocation.','budget_defined':'M3 finalization; no numeric budget was specified in the repository M2 requirements. See docs/performance_budget.md.','budget_checks':budget,'all_budgets_met':all(budget.values()),'results':all_results}
+    result={'measured_at_utc':datetime.now(timezone.utc).isoformat(),'python':platform.python_version(),'platform':platform.system(),'architecture':platform.machine(),'logical_cpus':os.cpu_count(),'packages':{p:importlib.metadata.version(p) for p in ['numpy','pandas']},'repeats':args.repeats,'method':'100/500/1,000 rows are fixed-seed (200) subsamples without replacement; 2,690 is the real snapshot; 2x/5x/10x repeat its rows with unique synthetic IDs. One excluded warm-up per size, fresh worker per repeat. Input construction and imports excluded; filesystem caches may be warm. Total sums load, preparation, 3 grouped summaries, filtering and SQLite/JSON/CSV export; plotting and network are excluded. RSS is whole-worker high-water memory, not incremental allocation.','budget_defined':'M3 finalization; no numeric budget was specified in the repository M2 requirements. See docs/performance_budget.md.','budget_checks':budget,'all_budgets_met':all(budget.values()),'results':all_results}
     (args.output/'benchmark.json').write_text(json.dumps(result,indent=2)+'\n')
     lines=['# Measured scaling','',result['method'],'','| Rows | Load (s) | Prepare (s) | Summarize (s) | Filter (s) | Export (s) | Total (s) | Peak RSS (MiB) |','|---:|---:|---:|---:|---:|---:|---:|---:|']
     for r in all_results:

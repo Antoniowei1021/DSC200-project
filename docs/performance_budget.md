@@ -18,6 +18,8 @@ Measure loading, preparation, three grouped summaries, filtering and export.
 The total excludes imports, input generation, chart rendering and API calls;
 those exclusions are explicit, so it is not full CLI startup latency.
 
+The 100-, 500- and 1,000-row inputs are real subsamples drawn without replacement
+using random seed 200. They measure small-input overhead, not new market evidence.
 The baseline is the actual frozen database. Larger inputs repeat the observed
 rows with distinct synthetic IDs; they preserve the distributions and missing
 values but do not represent additional independent listings. Memory is total
