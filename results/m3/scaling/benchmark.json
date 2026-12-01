@@ -1,0 +1,439 @@
+{
+  "measured_at_utc": "2026-12-01T04:56:38.123061+00:00",
+  "python": "3.12.14",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "logical_cpus": 10,
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3"
+  },
+  "repeats": 5,
+  "method": "1x is the real snapshot; 2x/5x/10x repeat its rows with unique synthetic IDs. One excluded warm-up per size, fresh worker per repeat. Input construction and imports excluded; filesystem caches may be warm. Total sums load, preparation, 3 grouped summaries, filtering and SQLite/JSON/CSV export; plotting and network are excluded. RSS is whole-worker high-water memory, not incremental allocation.",
+  "budget_defined": "M3 finalization; no numeric budget was specified in the repository M2 requirements. See docs/performance_budget.md.",
+  "budget_checks": {
+    "baseline_total_under_5_seconds": true,
+    "baseline_filter_under_0_1_seconds": true,
+    "10x_total_under_15_seconds": true,
+    "10x_peak_rss_under_512_mib": true
+  },
+  "all_budgets_met": true,
+  "results": [
+    {
+      "factor": 1,
+      "rows": 2690,
+      "timings_seconds": {
+        "load": {
+          "median": 0.007431250007357448,
+          "min": 0.007277583004906774,
+          "max": 0.008090749994153157
+        },
+        "prepare": {
+          "median": 0.014987291011493653,
+          "min": 0.014367083000252023,
+          "max": 0.015583333995891735
+        },
+        "summarize": {
+          "median": 0.015465375006897375,
+          "min": 0.01419058398460038,
+          "max": 0.08050120901316404
+        },
+        "filter": {
+          "median": 0.0007695000094827265,
+          "min": 0.0006736670038662851,
+          "max": 0.003699249995406717
+        },
+        "export": {
+          "median": 0.021566250012256205,
+          "min": 0.021098416997119784,
+          "max": 0.02759737501037307
+        },
+        "total": {
+          "median": 0.059929708048002794,
+          "min": 0.058537499979138374,
+          "max": 0.13483954302500933
+        }
+      },
+      "peak_process_rss_mib": 87.484375,
+      "runs": [
+        {
+          "rows": 2690,
+          "matched": 108,
+          "seconds": {
+            "load": 0.007431250007357448,
+            "prepare": 0.014987291011493653,
+            "summarize": 0.01419058398460038,
+            "filter": 0.0006736670038662851,
+            "export": 0.021566250012256205,
+            "total": 0.05884904201957397
+          },
+          "peak_process_rss_mib": 86.265625
+        },
+        {
+          "rows": 2690,
+          "matched": 108,
+          "seconds": {
+            "load": 0.007458375010173768,
+            "prepare": 0.015583333995891735,
+            "summarize": 0.08050120901316404,
+            "filter": 0.003699249995406717,
+            "export": 0.02759737501037307,
+            "total": 0.13483954302500933
+          },
+          "peak_process_rss_mib": 87.484375
+        },
+        {
+          "rows": 2690,
+          "matched": 108,
+          "seconds": {
+            "load": 0.007277583004906774,
+            "prepare": 0.015322625025874004,
+            "summarize": 0.015465375006897375,
+            "filter": 0.0007657080132048577,
+            "export": 0.021098416997119784,
+            "total": 0.059929708048002794
+          },
+          "peak_process_rss_mib": 86.421875
+        },
+        {
+          "rows": 2690,
+          "matched": 108,
+          "seconds": {
+            "load": 0.008090749994153157,
+            "prepare": 0.014577959023881704,
+            "summarize": 0.01752779199159704,
+            "filter": 0.0007695000094827265,
+            "export": 0.022499832994071767,
+            "total": 0.0634658340131864
+          },
+          "peak_process_rss_mib": 86.890625
+        },
+        {
+          "rows": 2690,
+          "matched": 108,
+          "seconds": {
+            "load": 0.007347915990976617,
+            "prepare": 0.014367083000252023,
+            "summarize": 0.014687416987726465,
+            "filter": 0.0008760420023463666,
+            "export": 0.021259041997836903,
+            "total": 0.058537499979138374
+          },
+          "peak_process_rss_mib": 85.78125
+        }
+      ]
+    },
+    {
+      "factor": 2,
+      "rows": 5380,
+      "timings_seconds": {
+        "load": {
+          "median": 0.012999375001527369,
+          "min": 0.012515417009126395,
+          "max": 0.014079790998948738
+        },
+        "prepare": {
+          "median": 0.018967082985909656,
+          "min": 0.017000790976453573,
+          "max": 0.023849999997764826
+        },
+        "summarize": {
+          "median": 0.01682337501551956,
+          "min": 0.015849542018258944,
+          "max": 0.020423624984687194
+        },
+        "filter": {
+          "median": 0.000951250025536865,
+          "min": 0.0008419170044362545,
+          "max": 0.0010055419988930225
+        },
+        "export": {
+          "median": 0.04048145900014788,
+          "min": 0.03965770799550228,
+          "max": 0.04498587502166629
+        },
+        "total": {
+          "median": 0.08939879102399573,
+          "min": 0.08716058399295434,
+          "max": 0.10310566599946469
+        }
+      },
+      "peak_process_rss_mib": 107.828125,
+      "runs": [
+        {
+          "rows": 5380,
+          "matched": 216,
+          "seconds": {
+            "load": 0.012515417009126395,
+            "prepare": 0.017000790976453573,
+            "summarize": 0.01652395899873227,
+            "filter": 0.0008443339902441949,
+            "export": 0.04048145900014788,
+            "total": 0.08736595997470431
+          },
+          "peak_process_rss_mib": 102.546875
+        },
+        {
+          "rows": 5380,
+          "matched": 216,
+          "seconds": {
+            "load": 0.012999375001527369,
+            "prepare": 0.018967082985909656,
+            "summarize": 0.01682337501551956,
+            "filter": 0.000951250025536865,
+            "export": 0.03965770799550228,
+            "total": 0.08939879102399573
+          },
+          "peak_process_rss_mib": 106.3125
+        },
+        {
+          "rows": 5380,
+          "matched": 216,
+          "seconds": {
+            "load": 0.012614749983185902,
+            "prepare": 0.01763333400595002,
+            "summarize": 0.015849542018258944,
+            "filter": 0.0008419170044362545,
+            "export": 0.040221040981123224,
+            "total": 0.08716058399295434
+          },
+          "peak_process_rss_mib": 106.34375
+        },
+        {
+          "rows": 5380,
+          "matched": 216,
+          "seconds": {
+            "load": 0.014012166997417808,
+            "prepare": 0.019910957984393463,
+            "summarize": 0.017660125013208017,
+            "filter": 0.0010055419988930225,
+            "export": 0.04498587502166629,
+            "total": 0.0975746670155786
+          },
+          "peak_process_rss_mib": 103.328125
+        },
+        {
+          "rows": 5380,
+          "matched": 216,
+          "seconds": {
+            "load": 0.014079790998948738,
+            "prepare": 0.023849999997764826,
+            "summarize": 0.020423624984687194,
+            "filter": 0.000996459013549611,
+            "export": 0.04375579100451432,
+            "total": 0.10310566599946469
+          },
+          "peak_process_rss_mib": 107.828125
+        }
+      ]
+    },
+    {
+      "factor": 5,
+      "rows": 13450,
+      "timings_seconds": {
+        "load": {
+          "median": 0.03285516600590199,
+          "min": 0.029920625005615875,
+          "max": 0.03795512500801124
+        },
+        "prepare": {
+          "median": 0.031544583005597815,
+          "min": 0.02973458298947662,
+          "max": 0.03526354199857451
+        },
+        "summarize": {
+          "median": 0.02344124999945052,
+          "min": 0.02143012499436736,
+          "max": 0.027643917012028396
+        },
+        "filter": {
+          "median": 0.001281042001210153,
+          "min": 0.0011592080118134618,
+          "max": 0.002029666007729247
+        },
+        "export": {
+          "median": 0.0998998339928221,
+          "min": 0.09741879100329243,
+          "max": 0.1054544169746805
+        },
+        "total": {
+          "median": 0.19374158399295993,
+          "min": 0.17998420799267478,
+          "max": 0.2023387910448946
+        }
+      },
+      "peak_process_rss_mib": 150.84375,
+      "runs": [
+        {
+          "rows": 13450,
+          "matched": 540,
+          "seconds": {
+            "load": 0.029920625005615875,
+            "prepare": 0.02973458298947662,
+            "summarize": 0.02344124999945052,
+            "filter": 0.001281042001210153,
+            "export": 0.0998998339928221,
+            "total": 0.18427733398857526
+          },
+          "peak_process_rss_mib": 144.96875
+        },
+        {
+          "rows": 13450,
+          "matched": 540,
+          "seconds": {
+            "load": 0.03795512500801124,
+            "prepare": 0.031544583005597815,
+            "summarize": 0.027643917012028396,
+            "filter": 0.002029666007729247,
+            "export": 0.10316550001152791,
+            "total": 0.2023387910448946
+          },
+          "peak_process_rss_mib": 148.328125
+        },
+        {
+          "rows": 13450,
+          "matched": 540,
+          "seconds": {
+            "load": 0.03285516600590199,
+            "prepare": 0.03526354199857451,
+            "summarize": 0.025002082984428853,
+            "filter": 0.0014282080228440464,
+            "export": 0.1054544169746805,
+            "total": 0.2000034159864299
+          },
+          "peak_process_rss_mib": 150.78125
+        },
+        {
+          "rows": 13450,
+          "matched": 540,
+          "seconds": {
+            "load": 0.03650233399821445,
+            "prepare": 0.03454770799726248,
+            "summarize": 0.02295991699793376,
+            "filter": 0.0012279170041438192,
+            "export": 0.09850370799540542,
+            "total": 0.19374158399295993
+          },
+          "peak_process_rss_mib": 150.84375
+        },
+        {
+          "rows": 13450,
+          "matched": 540,
+          "seconds": {
+            "load": 0.030177874985383824,
+            "prepare": 0.02979820899781771,
+            "summarize": 0.02143012499436736,
+            "filter": 0.0011592080118134618,
+            "export": 0.09741879100329243,
+            "total": 0.17998420799267478
+          },
+          "peak_process_rss_mib": 148.640625
+        }
+      ]
+    },
+    {
+      "factor": 10,
+      "rows": 26900,
+      "timings_seconds": {
+        "load": {
+          "median": 0.0641572080203332,
+          "min": 0.06295429199235514,
+          "max": 0.06558241698076017
+        },
+        "prepare": {
+          "median": 0.0488205419969745,
+          "min": 0.0481702089891769,
+          "max": 0.05049062499892898
+        },
+        "summarize": {
+          "median": 0.029955583973787725,
+          "min": 0.02897708400269039,
+          "max": 0.03125104200444184
+        },
+        "filter": {
+          "median": 0.0018247090047225356,
+          "min": 0.001744209002936259,
+          "max": 0.0019287909963168204
+        },
+        "export": {
+          "median": 0.19357395797851495,
+          "min": 0.1933426669856999,
+          "max": 0.21083091598120518
+        },
+        "total": {
+          "median": 0.3388963750039693,
+          "min": 0.3363484169822186,
+          "max": 0.356932082970161
+        }
+      },
+      "peak_process_rss_mib": 225.6875,
+      "runs": [
+        {
+          "rows": 26900,
+          "matched": 1080,
+          "seconds": {
+            "load": 0.06558241698076017,
+            "prepare": 0.04864487500162795,
+            "summarize": 0.03008554200641811,
+            "filter": 0.0017883330001495779,
+            "export": 0.21083091598120518,
+            "total": 0.356932082970161
+          },
+          "peak_process_rss_mib": 225.6875
+        },
+        {
+          "rows": 26900,
+          "matched": 1080,
+          "seconds": {
+            "load": 0.06458162498893216,
+            "prepare": 0.04921458300668746,
+            "summarize": 0.03125104200444184,
+            "filter": 0.0018634170119185,
+            "export": 0.19352424997487105,
+            "total": 0.340434916986851
+          },
+          "peak_process_rss_mib": 216.578125
+        },
+        {
+          "rows": 26900,
+          "matched": 1080,
+          "seconds": {
+            "load": 0.0641572080203332,
+            "prepare": 0.05049062499892898,
+            "summarize": 0.02897708400269039,
+            "filter": 0.0019287909963168204,
+            "export": 0.1933426669856999,
+            "total": 0.3388963750039693
+          },
+          "peak_process_rss_mib": 223.96875
+        },
+        {
+          "rows": 26900,
+          "matched": 1080,
+          "seconds": {
+            "load": 0.06315958299092017,
+            "prepare": 0.0481702089891769,
+            "summarize": 0.029619958018884063,
+            "filter": 0.0018247090047225356,
+            "export": 0.19357395797851495,
+            "total": 0.3363484169822186
+          },
+          "peak_process_rss_mib": 213.9375
+        },
+        {
+          "rows": 26900,
+          "matched": 1080,
+          "seconds": {
+            "load": 0.06295429199235514,
+            "prepare": 0.0488205419969745,
+            "summarize": 0.029955583973787725,
+            "filter": 0.001744209002936259,
+            "export": 0.1940666250011418,
+            "total": 0.3375412519671954
+          },
+          "peak_process_rss_mib": 221.125
+        }
+      ]
+    }
+  ]
+}

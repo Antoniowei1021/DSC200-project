@@ -1,0 +1,40 @@
+name: M3 validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+      MPLBACKEND: Agg
+      MPLCONFIGDIR: ${{ github.workspace }}/tmp/matplotlib
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-lock.txt
+      - name: Unit and functional tests
+        run: python -m unittest discover -s tests -v
+      - name: Rebuild twice and verify acceptance evidence
+        run: python scripts/verify_m3.py --output tmp/ci/validation
+      - name: Measure scaling
+        run: python scripts/benchmark_scaling.py --output tmp/ci/scaling --repeats 3
+      - name: Build final report draft
+        run: python scripts/build_final_report.py --output tmp/ci/Final_Report_Draft.pdf
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m3-evidence
+          path: tmp/ci/

@@ -1,0 +1,67 @@
+# M3 acceptance evidence and scope changes
+
+Baseline: the committed M2 requirements in `docs/member_B_requirements.md`,
+with the introduction in `docs/member_C_Introduction.md`. The final submitted
+M2 PDF is not stored in this repository; this traceability uses the available
+repository specification. The team should check that its submitted copy matches.
+
+## Functional requirements
+
+| Criterion | Implementation and evidence |
+|---|---|
+| FR-01 AC-1: read-only source and ID preservation | `load_snapshot`; M3 verifier compares all 20 raw columns in fresh SQLite output against the original and checks 2,690 unique IDs. |
+| FR-01 AC-2: reject missing or duplicate IDs | `test_source_rejects_missing_and_duplicate_ids`; invalid inputs fail without modifying the test database. |
+| FR-01 AC-3: retain eligible incomplete records | FT-01 and `missing_area_denominators`: all 85 missing-area records remain in monthly-rent analysis. |
+| FR-02 AC-1: optional combined filters | Original filtering tests cover omitted filters and AND semantics. Independent SQL and six website/Python comparisons verify real records. |
+| FR-02 AC-2: inclusive bounds, exact bedrooms | Boundary fixture includes rent exactly $2,500 and distance exactly 5 miles; studio is 0; distance omission preserves the 10-mile universe. |
+| FR-02 AC-3: invalid input errors | Original tests reject strings, booleans, negative numbers, NaN, infinity and fractional bedrooms in the Python API; argparse converts CLI text to numeric input. |
+| FR-03 AC-1: count, mean, median, quartiles, min/max | `test_all_summary_statistics_against_known_fixture` checks all values independently. Rebuilt tables match across runs; the overall median is independently recomputed with `statistics.median`. |
+| FR-03 AC-2: labeled bedroom visualizations | Fresh PNG/PDF bedroom and distance figures generated in the M3 verifier. Website adds relative geographic locations. Original figures include units and group sample sizes; visual review complements file checks. |
+| FR-03 AC-3: area-specific denominators | 2,690 monthly-rent records; 2,605 area-valid; 85 excluded only from rent-per-area; no imputation. |
+
+## Non-functional requirements
+
+| Criterion | Implementation and evidence |
+|---|---|
+| NFR-01 AC-1: consistent results | Two fresh pipeline builds give identical numerical tables and processed JSON; six web/Python filter cases agree. Runtime timestamps and PDF metadata are not expected to be byte-identical. |
+| NFR-01 AC-2: offline reproduction | Frozen inputs committed; analysis and tests need no RentCast key. Python 3.12 and direct/transitive packages are pinned in `requirements-lock.txt`; dependency installation itself requires network access. |
+| NFR-02 AC-1: preserve source hashes | All frozen file hashes compared before and after both builds; baseline checksums and SQLite integrity also verified. |
+| NFR-02 AC-2: separate outputs | Derived data go to `data/processed/` or temporary directories; scripts reject destinations inside the frozen directory. |
+| NFR-03 AC-1: predictable invalid input errors | `test_invalid_filter_parameters_raise_clear_errors` plus existing CLI failure/empty-result tests. |
+| NFR-03 AC-2: stop on inaccessible/corrupt data | Missing-source FT-03; M3 corrupt-database test; checksum validation before analysis. No new frozen database is silently created. |
+
+The current suite has 23 unit/functional test methods. The M3 verifier performs
+20 additional reproducibility/acceptance checks. These counts describe different
+levels of testing; neither is a claim of complete coverage. There are no external
+data joins; preservation of IDs and raw columns checks that transformation does
+not introduce row loss or many-to-many expansion.
+
+## Changes and clarifications since M2
+
+- The early introduction listed Zillow, Apartments.com and Census as candidate
+  sources. The implemented source is RentCast only, chosen for accessible bulk
+  retrieval within the collection budget. No amenities analysis is claimed.
+- Location means straight-line distance from a fixed UCSD reference and ZIP
+  code, not a verified neighborhood or transit route. No commute-time or causal
+  inference is claimed.
+- The introduction's three-visualization goal is satisfied by bedroom rent,
+  distance-band rent, and the website's relative-location graphic. The website
+  is an added demonstration interface over the existing offline analysis.
+- Filters narrow the result set; adding filters does not make data more accurate.
+  All conditions combine with AND. The plots show full-snapshot summaries; the
+  filter controls update the result table/count/median and CSV, not those plots.
+- A numerical performance budget was added at M3 finalization because the
+  repository M2 specification contained none. See `performance_budget.md` and
+  the actual timing distributions in `results/m3/scaling/benchmark.json`.
+- The historical three FT cases remain intact. FR-02 coverage was added by
+  Member B and is now correctly referenced in `functional_test_cases.md`.
+
+## M3 submission package
+
+Submit the repository link and the team-reviewed report PDF on Gradescope.
+`Final_Report_Draft.pdf` is the first draft, not a claim that the team has approved
+or submitted it. CI is in `.github/workflows/ci.yml`; each run uploads its own
+validation, scaling and report artifacts. Committed evidence is from the local
+run; the Actions page records the independent Linux run and its exact commit.
+
+Individual interviews and peer evaluations are separate student responsibilities.

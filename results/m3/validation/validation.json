@@ -1,0 +1,165 @@
+{
+  "verified_at_utc": "2026-12-01T04:56:40.884695+00:00",
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "first_pipeline_completed",
+      "passed": true,
+      "detail": "Fresh output directories; no live API calls"
+    },
+    {
+      "check": "second_pipeline_completed",
+      "passed": true,
+      "detail": "Fresh output directories; no live API calls"
+    },
+    {
+      "check": "numerical_outputs_repeat_exactly",
+      "passed": true,
+      "detail": [
+        "two_bedroom_by_distance.json",
+        "summary.json",
+        "rent_by_bedroom_plot_group.json",
+        "rent_by_property_type.json",
+        "rent_per_sqft_by_bedrooms.json",
+        "one_bedroom_by_distance.json",
+        "rent_by_zip.json",
+        "rent_by_distance.json",
+        "rent_by_bedrooms.json"
+      ]
+    },
+    {
+      "check": "processed_rows_repeat_exactly",
+      "passed": true,
+      "detail": 2690
+    },
+    {
+      "check": "raw_columns_preserved_exactly",
+      "passed": true,
+      "detail": {
+        "rows": 2690,
+        "columns": 20
+      }
+    },
+    {
+      "check": "id_alignment_has_no_join_loss",
+      "passed": true,
+      "detail": "One-to-one original ID preservation; no external tables joined"
+    },
+    {
+      "check": "independent_overall_median",
+      "passed": true,
+      "detail": 3295
+    },
+    {
+      "check": "missing_area_denominators",
+      "passed": true,
+      "detail": "Retained for monthly-rent analysis; omitted only from rent-per-area analysis."
+    },
+    {
+      "check": "committed_summary_matches_rebuild",
+      "passed": true,
+      "detail": "All summary fields"
+    },
+    {
+      "check": "rent_by_bedrooms_fresh_figure",
+      "passed": true,
+      "detail": "Fresh PNG and PDF produced by this run"
+    },
+    {
+      "check": "rent_by_distance_fresh_figure",
+      "passed": true,
+      "detail": "Fresh PNG and PDF produced by this run"
+    },
+    {
+      "check": "website_export_matches_snapshot",
+      "passed": true,
+      "detail": {
+        "rows": 2690,
+        "fields": [
+          "price",
+          "bedrooms",
+          "bathrooms",
+          "squareFootage",
+          "distanceToCampusMiles",
+          "zipCode",
+          "propertyType",
+          "latitude",
+          "longitude"
+        ]
+      }
+    },
+    {
+      "check": "web_python_parity_0",
+      "passed": true,
+      "detail": {
+        "filters": {},
+        "matches": 2690
+      }
+    },
+    {
+      "check": "web_python_parity_1",
+      "passed": true,
+      "detail": {
+        "filters": {
+          "budget": 3000,
+          "bedrooms": 1,
+          "distance": 3
+        },
+        "matches": 108
+      }
+    },
+    {
+      "check": "web_python_parity_2",
+      "passed": true,
+      "detail": {
+        "filters": {
+          "budget": 0
+        },
+        "matches": 0
+      }
+    },
+    {
+      "check": "web_python_parity_3",
+      "passed": true,
+      "detail": {
+        "filters": {
+          "bedrooms": 0
+        },
+        "matches": 144
+      }
+    },
+    {
+      "check": "web_python_parity_4",
+      "passed": true,
+      "detail": {
+        "filters": {
+          "distance": 20
+        },
+        "matches": 2690
+      }
+    },
+    {
+      "check": "web_python_parity_5",
+      "passed": true,
+      "detail": {
+        "filters": {
+          "budget": 3295,
+          "bedrooms": 2,
+          "distance": 5
+        },
+        "matches": 39
+      }
+    },
+    {
+      "check": "third_visualization_has_real_locations",
+      "passed": true,
+      "detail": "Website location plot supplements bedroom and distance figures; manual visual QA is separate"
+    },
+    {
+      "check": "frozen_files_unchanged",
+      "passed": true,
+      "detail": "All snapshot files checked before and after both builds"
+    }
+  ],
+  "limitations": "Plot readability and browser layout were inspected manually; CI verifies data and generated artifacts, not all visual interactions."
+}

@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const money = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits: n % 1 ? 2 : 0});
 const median = values => { const s=[...values].sort((a,b)=>a-b),m=Math.floor(s.length/2); return s.length ? (s.length%2?s[m]:(s[m-1]+s[m])/2):null; };
-const filterRecords = (rows,{budget=null,bedrooms=null,distance=null}={}) => rows.filter(r => Number.isFinite(r.price)&&r.price>0&&Number.isFinite(r.distanceToCampusMiles)&&r.distanceToCampusMiles>=0&&r.distanceToCampusMiles<=10&&(budget===null||r.price<=budget)&&(bedrooms===null||r.bedrooms===bedrooms)&&(distance===null||r.distanceToCampusMiles<=distance));
+const filterRecords = RentalFilters.filterRecords;
 let dataset, matches=[], page=0;
 const pageSize=8;
 function svgEl(name,attrs,text){const el=document.createElementNS('http://www.w3.org/2000/svg',name);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;return el;}

@@ -1,0 +1,34 @@
+test_all_filters_are_and_combined_and_inclusive (test_filtering.FilteringTests.test_all_filters_are_and_combined_and_inclusive) ... ok
+test_cli_no_matches_and_missing_db (test_filtering.FilteringTests.test_cli_no_matches_and_missing_db) ... ok
+test_cli_reads_sqlite_and_exports_csv (test_filtering.FilteringTests.test_cli_reads_sqlite_and_exports_csv) ... ok
+test_input_is_not_mutated_and_output_is_independent (test_filtering.FilteringTests.test_input_is_not_mutated_and_output_is_independent) ... ok
+test_invalid_filter_parameters_raise_clear_errors (test_filtering.FilteringTests.test_invalid_filter_parameters_raise_clear_errors) ... ok
+test_missing_area_remains_eligible_for_rent_filter (test_filtering.FilteringTests.test_missing_area_remains_eligible_for_rent_filter) ... ok
+test_missing_columns_and_duplicate_ids_raise_errors (test_filtering.FilteringTests.test_missing_columns_and_duplicate_ids_raise_errors) ... ok
+test_no_filters_returns_all_eligible_within_ten_miles (test_filtering.FilteringTests.test_no_filters_returns_all_eligible_within_ten_miles) ... ok
+test_no_matches_returns_empty_frame_with_columns (test_filtering.FilteringTests.test_no_matches_returns_empty_frame_with_columns) ... ok
+test_studio_and_unset_distance (test_filtering.FilteringTests.test_studio_and_unset_distance) ... ok
+test_ft01_data_loading_validation (test_functional.FunctionalTests.test_ft01_data_loading_validation)
+FR-01: frozen database loads without losing IDs or missing-area records. ... ok
+test_ft02_analysis_and_visualization (test_functional.FunctionalTests.test_ft02_analysis_and_visualization)
+FR-03: published rent summaries match computed results and plots exist. ... ok
+test_ft03_missing_database_error (test_functional.FunctionalTests.test_ft03_missing_database_error)
+NFR-03: missing dataset reports failure, without silently returning rows. ... ok
+test_all_summary_statistics_against_known_fixture (test_m3.M3AcceptanceTests.test_all_summary_statistics_against_known_fixture) ... ok
+test_bad_numeric_data_is_flagged_not_silently_deleted (test_m3.M3AcceptanceTests.test_bad_numeric_data_is_flagged_not_silently_deleted) ... ok
+test_corrupt_database_fails_without_writing (test_m3.M3AcceptanceTests.test_corrupt_database_fails_without_writing) ... ok
+test_preparation_preserves_input_and_raw_columns (test_m3.M3AcceptanceTests.test_preparation_preserves_input_and_raw_columns) ... ok
+test_real_filter_matches_independent_sql (test_m3.M3AcceptanceTests.test_real_filter_matches_independent_sql) ... ok
+test_source_rejects_missing_and_duplicate_ids (test_m3.M3AcceptanceTests.test_source_rejects_missing_and_duplicate_ids) ... ok
+test_source_types_and_ranges (test_m3.M3AcceptanceTests.test_source_types_and_ranges) ... ok
+test_ut_a1_unit_rent_valid_area (test_member_a.MemberAUnitTests.test_ut_a1_unit_rent_valid_area)
+UT-A1: $3,000 / 1,000 sqft gives $3.00 per sqft per month. ... ok
+test_ut_a2_unit_rent_missing_or_invalid_area (test_member_a.MemberAUnitTests.test_ut_a2_unit_rent_missing_or_invalid_area)
+UT-A2: unusable area gives None, without a division error. ... ok
+test_ut_a3_grouped_medians_ignore_missing_values (test_member_a.MemberAUnitTests.test_ut_a3_grouped_medians_ignore_missing_values)
+UT-A3: grouped medians and valid/missing counts match known values. ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.611s
+
+OK

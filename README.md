@@ -2,6 +2,43 @@
 
 Rental price analysis near UC San Diego for DSC 200.
 
+## Final M3 package
+
+- [Final report draft (PDF)](docs/Final_Report_Draft.pdf) and [editable source](docs/final_report_draft.md).
+- [Acceptance criteria and scope changes](docs/m3_acceptance.md).
+- [Measured scaling](results/m3/scaling/benchmark.md) and [performance budget](docs/performance_budget.md).
+- [AI assistance and error/verification log](docs/agent_use_log.md).
+- [GitHub Actions validation](https://github.com/Antoniowei1021/DSC200-project/actions/workflows/ci.yml).
+
+### Reproduce from a clean checkout
+
+Use Python 3.12 and Node.js 22 (Node is only needed for website/Python parity checks).
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python scripts/run_member_a.py
+PYTHONPATH=src python -m unittest discover -s tests -v
+python scripts/verify_m3.py
+python scripts/benchmark_scaling.py
+python scripts/build_final_report.py
+```
+
+On Windows PowerShell, activate `.venv\Scripts\Activate.ps1` and set
+`$env:PYTHONPATH="src"` before running unittest. The benchmark uses Unix process
+RSS and is supported on macOS/Linux; the GitHub Actions Ubuntu job runs it for
+other platforms. Dependencies are pinned in `requirements-lock.txt`; no API key
+is needed. Installation requires network access, subsequent analysis is offline.
+
+The M3 verifier rebuilds in temporary directories and saves evidence to
+`results/m3/validation/`. It checks repeated results, source preservation, fresh
+figures, and six website/Python filtering scenarios. CI performs the same checks
+and uploads its own evidence instead of replacing committed local measurements.
+
+The committed report is an initial draft for team review. Verify it against the
+actual submitted M2 PDF, which is not in this repository, before submitting.
+
 ## Frozen dataset
 
 Use the committed snapshot for project analysis; an API key is **not required**.

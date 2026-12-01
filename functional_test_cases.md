@@ -39,6 +39,6 @@ On Windows PowerShell, run `$env:PYTHONPATH="src"` first, then `python -m unitte
 
 ## Test status and scope
 
-This suite contains three executable functional/integration checks: FT-01, FT-02, and FT-03. Run the suite to determine actual pass/fail results. FR-02 (rental listing filtering) is not tested because the filtering interface is not implemented in this repository snapshot. These tests do not demonstrate that FR-02 is complete.
+This suite contains three executable functional/integration checks: FT-01, FT-02, and FT-03. Run the suite to determine actual pass/fail results. FR-02 is implemented and covered by `tests/test_filtering.py`; `tests/test_m3.py` additionally compares a real-data filter result against an independent SQL query. The three original FT cases above remain unchanged.
 
 The test-case descriptions should be integrated into the team specification, which has a four-page limit unless justified.
