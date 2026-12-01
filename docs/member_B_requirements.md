@@ -24,7 +24,7 @@ The system shall read data from the frozen snapshot of the dataset to ensure con
 
 **Description:**
 
-The system shall allow users to filter rental listings by maximum monthly rent, bedroom count, and maximum straight-line distance from UCSD. Al the 3 parameters shall be optional, with 0 parameters being the least accurate, to 3 parameters being the most.
+The system shall allow users to filter rental listings by maximum monthly rent, bedroom count, and maximum straight-line distance from UCSD. Al the 3 parameters shall be optional, with 0 parameters being the largest search scope, to 3 parameters being the smallest.
 
 **Acceptance Criteria:**
 
