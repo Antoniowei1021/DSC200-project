@@ -21,7 +21,7 @@ python scripts/filter_listings.py --max-rent 2500 --bedrooms 2 --max-distance 5
 ```
 
 The scripts do not make network requests or alter frozen datasets. The files
-were generated and tested outside GitHub; they have not been pushed to main.
+were generated and tested outside GitHub; they have been pushed to main.
 
 ## Shared-rent scenario (M3 extension)
 
