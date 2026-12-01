@@ -102,6 +102,26 @@ class FilteringTests(unittest.TestCase):
         result.loc[:, "monthly_rent_usd"] = 99
         pd.testing.assert_frame_equal(self.listings, before)
 
+    def test_per_person_estimate_preserves_total_rent(self):
+        result = filter_listings(self.listings, residents=2, max_per_person_rent=1250)
+        self.assertEqual(result['id'].tolist(), ['A','B'])
+        self.assertEqual(result['monthly_rent_usd'].tolist(), [2200,2500])
+        self.assertEqual(result['estimated_per_person_monthly_rent_usd'].tolist(), [1100,1250])
+        self.assertNotIn('assumed_residents', self.listings.columns)
+
+    def test_invalid_residents_and_missing_assumption(self):
+        for people in [0,-1,1.5,True,'2']:
+            with self.subTest(people=people), self.assertRaises(ValueError):
+                filter_listings(self.listings,residents=people)
+        with self.assertRaisesRegex(ValueError,'residents is required'):
+            filter_listings(self.listings,max_per_person_rent=1500)
+
+    def test_total_and_per_person_budgets_both_apply(self):
+        result=filter_listings(self.listings,residents=2,max_per_person_rent=1250,max_monthly_rent=2300)
+        self.assertEqual(result['id'].tolist(),['A'])
+        result=filter_listings(self.listings,residents=3,max_per_person_rent=833.33)
+        self.assertNotIn('B',result['id'].tolist())
+
     def test_cli_reads_sqlite_and_exports_csv(self):
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)

@@ -6,7 +6,7 @@ Repository: [github.com/Antoniowei1021/DSC200-project](https://github.com/Antoni
 
 ## Problem, users and delivered system
 
-Students comparing rentals near UC San Diego need to distinguish differences in advertised price, bedroom count and location. We built an offline, reproducible analysis pipeline and a project website that summarizes a fixed rental snapshot. Users can filter by maximum monthly rent, exact bedroom count and maximum straight-line distance, inspect matching records, and export CSV. Bedroom and distance comparisons describe the full snapshot; filter controls update the table, count, median and export. The system does not predict prices, verify current availability or estimate commute time.
+Students comparing rentals near UC San Diego need to distinguish differences in advertised price, bedroom count and location. We built an offline, reproducible analysis pipeline and a project website that summarizes a fixed rental snapshot. Users filter by monthly budget, bedrooms and straight-line distance, inspect addresses on a zoomable map, and export CSV. A chosen resident count adds an equal-split rent estimate and per-person cap, without verifying occupancy. Filters update the map, table, count, medians and export; overview charts describe the full snapshot. The system does not predict prices, verify current availability or estimate commute time.
 
 ## Data and processing decisions
 
@@ -16,15 +16,15 @@ Preparation preserves every original row and field. Numeric validation and dista
 
 ## Results and evidence of correctness
 
-The median advertised monthly rent is **$3,295**. By bedroom count, the medians are **$2,250.50** for studios (n=144), **$2,753** for one-bedroom listings (n=950), and **$3,581** for two-bedroom listings (n=1,105). Within one-bedroom listings, the 0-1 mile median is $3,317.50 (n=10), compared with $2,700 at 5-10 miles (n=694). Unequal sample sizes and unmeasured property differences limit interpretation; these contrasts are not causal estimates. The website adds a relative-location graphic to the bedroom and distance figures.
+The median advertised monthly rent is **$3,295**. By bedroom count, the medians are **$2,250.50** for studios (n=144), **$2,753** for one-bedroom listings (n=950), and **$3,581** for two-bedroom listings (n=1,105). Within one-bedroom listings, the 0-1 mile median is $3,317.50 (n=10), compared with $2,700 at 5-10 miles (n=694). Unequal sample sizes and unmeasured property differences limit interpretation; these contrasts are not causal estimates. The website adds geographic views to the bedroom and distance figures.
 
-All **23 unit/functional tests** passed locally. They include hand-calculable summary statistics, inclusive filter boundaries, studio/empty results, invalid numbers, missing/duplicate IDs, corrupt databases and preservation of raw columns. An independent SQL query verifies that one bedroom, rent at most $3,000 and distance at most 3 miles yields **108 listings**, with median rent **$2,500**. The M3 verifier also passed **20 acceptance checks**: two fresh builds have identical numerical and processed outputs, all frozen-file hashes remain unchanged, and six browser/Python filter scenarios agree. Fresh figures are generated during verification; manual review complements automated artifact checks. GitHub Actions reruns the tests, reconstruction, scaling and report build on Linux and retains evidence artifacts.
+All **26 Python tests and 8 browser-logic tests** passed locally. They include hand-calculable summary statistics, inclusive filter boundaries, studio/empty results, invalid numbers, missing/duplicate IDs, corrupt databases, raw-column preservation, shared-rent arithmetic, coordinate grouping and CSV output. An independent SQL query verifies that one bedroom, rent at most $3,000 and distance at most 3 miles yields **108 listings**, with median rent **$2,500**. The M3 verifier also passed **23 acceptance checks**: two fresh builds have identical numerical and processed outputs, all frozen-file hashes remain unchanged, and nine browser/Python filter scenarios agree. Fresh figures are generated during verification; manual review complements automated artifact checks. GitHub Actions reruns the tests, reconstruction, scaling and report build on Linux and retains evidence artifacts.
 
 <!-- pagebreak -->
 
 ## Measured scaling and performance budget
 
-The local Python 3.12.14 benchmark ran on macOS/arm64 (10 logical CPUs). It measures loading, preparation, three grouped summaries, filtering, and SQLite/JSON/CSV export. Each size uses five timed fresh processes after one excluded warm-up. The 100-, 500- and 1,000-row inputs are fixed-seed real subsamples; 2,690 is the full snapshot; larger inputs replicate its rows with synthetic unique IDs. Imports, input construction, plotting and network are excluded; filesystem caches may be warm. Selected median times and maximum process RSS follow; all seven sizes and raw repetitions are committed.
+The local Python 3.12.14 benchmark ran on macOS/arm64 (10 logical CPUs). It measures loading, preparation, three grouped summaries, filtering, and SQLite/JSON/CSV export. Each size uses five timed fresh processes after one excluded warm-up. The 100-, 500- and 1,000-row inputs are fixed-seed real subsamples; 2,690 is the full snapshot; larger inputs replicate its rows with synthetic unique IDs. Imports, input construction, plotting, browser maps and network are excluded; filesystem caches may be warm. Selected median times and maximum process RSS follow; all seven sizes and raw repetitions are committed.
 
 | Records | Total seconds | Filter seconds | Peak RSS (MiB) | Input |
 |---:|---:|---:|---:|---|
@@ -38,7 +38,7 @@ The M2 repository spec had no numeric performance budget. Before these M3 measur
 
 ## Scope changes, trade-offs and reproducibility
 
-Early plans named Zillow, Apartments.com and Census as possible sources; the implemented analysis uses RentCast alone. Amenities analysis and real-time availability are outside the delivered scope. Location is represented by ZIP code and straight-line distance, not verified neighborhood boundaries. The website is an added presentation interface over the same frozen data. These changes and every available M2 acceptance criterion are mapped to implementation and evidence in `docs/m3_acceptance.md`. Python 3.12 and direct/transitive package versions are pinned; the README gives installation, analysis, testing, website and report commands. The pipeline uses functions/modules rather than one monolithic notebook.
+Early plans named Zillow, Apartments.com and Census as possible sources; the implemented analysis uses RentCast alone. Amenities analysis and real-time availability are outside the delivered scope. Location uses provider addresses, coordinates, ZIP and straight-line distance; verified community names are unavailable. The website is an added presentation interface over the same frozen data. These changes and every available M2 acceptance criterion are mapped to implementation and evidence in `docs/m3_acceptance.md`. Python 3.12 and direct/transitive package versions are pinned; the README gives installation, analysis, testing, website and report commands. The pipeline uses functions/modules rather than one monolithic notebook.
 
 ## AI assistance, limitations and completion
 

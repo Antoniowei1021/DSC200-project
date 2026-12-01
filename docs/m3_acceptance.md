@@ -12,7 +12,7 @@ repository specification. The team should check that its submitted copy matches.
 | FR-01 AC-1: read-only source and ID preservation | `load_snapshot`; M3 verifier compares all 20 raw columns in fresh SQLite output against the original and checks 2,690 unique IDs. |
 | FR-01 AC-2: reject missing or duplicate IDs | `test_source_rejects_missing_and_duplicate_ids`; invalid inputs fail without modifying the test database. |
 | FR-01 AC-3: retain eligible incomplete records | FT-01 and `missing_area_denominators`: all 85 missing-area records remain in monthly-rent analysis. |
-| FR-02 AC-1: optional combined filters | Original filtering tests cover omitted filters and AND semantics. Independent SQL and six website/Python comparisons verify real records. |
+| FR-02 AC-1: optional combined filters | Original filtering tests cover omitted filters and AND semantics. Independent SQL and nine website/Python comparisons verify real records. |
 | FR-02 AC-2: inclusive bounds, exact bedrooms | Boundary fixture includes rent exactly $2,500 and distance exactly 5 miles; studio is 0; distance omission preserves the 10-mile universe. |
 | FR-02 AC-3: invalid input errors | Original tests reject strings, booleans, negative numbers, NaN, infinity and fractional bedrooms in the Python API; argparse converts CLI text to numeric input. |
 | FR-03 AC-1: count, mean, median, quartiles, min/max | `test_all_summary_statistics_against_known_fixture` checks all values independently. Rebuilt tables match across runs; the overall median is independently recomputed with `statistics.median`. |
@@ -23,15 +23,16 @@ repository specification. The team should check that its submitted copy matches.
 
 | Criterion | Implementation and evidence |
 |---|---|
-| NFR-01 AC-1: consistent results | Two fresh pipeline builds give identical numerical tables and processed JSON; six web/Python filter cases agree. Runtime timestamps and PDF metadata are not expected to be byte-identical. |
+| NFR-01 AC-1: consistent results | Two fresh pipeline builds give identical numerical tables and processed JSON; nine web/Python filter cases agree. Runtime timestamps and PDF metadata are not expected to be byte-identical. |
 | NFR-01 AC-2: offline reproduction | Frozen inputs committed; analysis and tests need no RentCast key. Python 3.12 and direct/transitive packages are pinned in `requirements-lock.txt`; dependency installation itself requires network access. |
 | NFR-02 AC-1: preserve source hashes | All frozen file hashes compared before and after both builds; baseline checksums and SQLite integrity also verified. |
 | NFR-02 AC-2: separate outputs | Derived data go to `data/processed/` or temporary directories; scripts reject destinations inside the frozen directory. |
 | NFR-03 AC-1: predictable invalid input errors | `test_invalid_filter_parameters_raise_clear_errors` plus existing CLI failure/empty-result tests. |
 | NFR-03 AC-2: stop on inaccessible/corrupt data | Missing-source FT-03; M3 corrupt-database test; checksum validation before analysis. No new frozen database is silently created. |
 
-The current suite has 23 unit/functional test methods. The M3 verifier performs
-20 additional reproducibility/acceptance checks. These counts describe different
+The current suite has 26 Python unit/functional test methods and 8 Node.js
+browser-logic scenarios. The M3 verifier performs 23 additional
+reproducibility/acceptance checks. These counts describe different
 levels of testing; neither is a claim of complete coverage. There are no external
 data joins; preservation of IDs and raw columns checks that transformation does
 not introduce row loss or many-to-many expansion.
@@ -49,7 +50,8 @@ not introduce row loss or many-to-many expansion.
   is an added demonstration interface over the existing offline analysis.
 - Filters narrow the result set; adding filters does not make data more accurate.
   All conditions combine with AND. The plots show full-snapshot summaries; the
-  filter controls update the result table/count/median and CSV, not those plots.
+  filter controls update the result table/count/median, interactive map and CSV,
+  not those plots.
 - A numerical performance budget was added at M3 finalization because the
   repository M2 specification contained none. See `performance_budget.md` and
   the actual timing distributions in `results/m3/scaling/benchmark.json`.
@@ -65,3 +67,22 @@ validation, scaling and report artifacts. Committed evidence is from the local
 run; the Actions page records the independent Linux run and its exact commit.
 
 Individual interviews and peer evaluations are separate student responsibilities.
+
+## Map and shared-rent extension: November 30
+
+- Positive integer resident assumptions add equal-split estimates and an optional
+  per-person cap. Original monthly rent remains unchanged. Tests check invalid
+  counts, exact boundaries, rounding, combined caps and nonmutation.
+- Website scenarios check shared-coordinate grouping, invalid coordinates and
+  all-match CSV exports with escaped addresses and resident assumptions. The real
+  two-resident / $1,500-per-person / one-bedroom / 3-mile scenario returns 108
+  rows; Python/browser parity independently checks this against SQL-backed data.
+- The map displays 2,690 rows at 1,326 distinct coordinates, with zoom, pan, price
+  display switching and table-to-map navigation. Addresses come from the provider;
+  verified community names and occupancy limits are unavailable.
+- Manual browser review covers filtering, table-to-map popups, zoom, price mode
+  switching, and a 390-pixel mobile layout. This complements the automated logic
+  tests; it is not an automated end-to-end map test.
+- Leaflet is local; OpenStreetMap tiles require network access. Offline numerical
+  reproduction remains supported. Pipeline scaling measurements do not measure
+  browser map rendering, tile throughput or concurrent-user load.

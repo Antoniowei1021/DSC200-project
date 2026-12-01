@@ -1,0 +1,16 @@
+✔ rent is divided by residents without changing the original total (0.32425ms)
+✔ invalid resident assumptions are rejected (0.227958ms)
+✔ per-person bound is inclusive and combines with all other filters (0.102083ms)
+✔ rounding for display never changes eligibility (0.062958ms)
+✔ a shared coordinate preserves every distinct address (0.092708ms)
+✔ empty and invalid-location inputs do not create fake markers (0.258042ms)
+✔ CSV includes the applied resident assumption, price and quoted address for every result (0.202875ms)
+✔ real snapshot: address coverage, map count and per-person filter (3.211625ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35.332208

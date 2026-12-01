@@ -22,3 +22,15 @@ python scripts/filter_listings.py --max-rent 2500 --bedrooms 2 --max-distance 5
 
 The scripts do not make network requests or alter frozen datasets. The files
 were generated and tested outside GitHub; they have not been pushed to main.
+
+## Shared-rent scenario (M3 extension)
+
+```sh
+python scripts/filter_listings.py --residents 2 --max-per-person-rent 1500 --bedrooms 1 --max-distance 3
+```
+
+The snapshot returns 108 matches for this example. Output adds the assumed
+resident count and estimated per-person monthly rent; original monthly rent is
+unchanged. Total and per-person limits combine with AND. An explicit positive
+integer resident count is required for a per-person cap. This models an equal
+split and does not establish allowed occupancy or distinguish rooms from units.

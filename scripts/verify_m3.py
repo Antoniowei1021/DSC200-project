@@ -66,11 +66,11 @@ def main():
         expected=json.loads((SNAPSHOT/'listings.json').read_text())
         fields=list(web['records'][0])
         check('website_export_matches_snapshot',web['records']==[{k:r[k] for k in fields} for r in expected],{'rows':len(web['records']),'fields':fields})
-        cases=[{}, {'budget':3000,'bedrooms':1,'distance':3},{'budget':0},{'bedrooms':0},{'distance':20},{'budget':3295,'bedrooms':2,'distance':5}]
+        cases=[{}, {'budget':3000,'bedrooms':1,'distance':3},{'budget':0},{'bedrooms':0},{'distance':20},{'budget':3295,'bedrooms':2,'distance':5},{'residents':2,'maxPerPerson':1500,'bedrooms':1,'distance':3},{'residents':3,'maxPerPerson':1000},{'residents':2,'maxPerPerson':1250,'budget':2300}]
         js="const fs=require('fs');const {filterRecords}=require('./website/dist/filters.js');const d=JSON.parse(fs.readFileSync('website/dist/data.json'));const cases=JSON.parse(process.argv[1]);console.log(JSON.stringify(cases.map(c=>filterRecords(d.records,c).map(r=>[r.price,r.bedrooms,r.distanceToCampusMiles,r.squareFootage,r.zipCode]))));"
         js_results=json.loads(subprocess.run(['node','-e',js,json.dumps(cases)],cwd=ROOT,capture_output=True,text=True,check=True).stdout)
         for i,case in enumerate(cases):
-            selected=filter_listings(prepared,max_monthly_rent=case.get('budget'),bedrooms=case.get('bedrooms'),max_distance_miles=case.get('distance'))
+            selected=filter_listings(prepared,max_monthly_rent=case.get('budget'),bedrooms=case.get('bedrooms'),max_distance_miles=case.get('distance'),residents=case.get('residents'),max_per_person_rent=case.get('maxPerPerson'))
             rows=selected[['price','bedrooms','distanceToCampusMiles','squareFootage','zipCode']].values.tolist()
             # Normalize number representations as well as source order.
             def canon(rows):return sorted((float(r[0]),int(r[1]),round(float(r[2]),9),-1 if r[3] is None or str(r[3])=='nan' else float(r[3]),str(r[4])) for r in rows)

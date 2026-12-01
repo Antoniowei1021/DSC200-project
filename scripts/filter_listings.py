@@ -31,6 +31,8 @@ EXPORT_COLUMNS = [
     "rent_per_sqft_usd",
     "propertyType",
     "zipCode",
+    "assumed_residents",
+    "estimated_per_person_monthly_rent_usd",
 ]
 
 
@@ -59,6 +61,10 @@ def main(argv=None):
                         help="Exact bedroom count (0 = studio)")
     parser.add_argument("--max-distance", type=float, default=None,
                         help="Maximum straight-line distance from UCSD in miles")
+    parser.add_argument("--residents", type=int, default=None,
+                        help="Assumed positive number of residents sharing rent equally")
+    parser.add_argument("--max-per-person-rent", type=float, default=None,
+                        help="Maximum estimated monthly rent per person; requires --residents")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT,
                         help="Output CSV; can contain only a header if no matches")
     args = parser.parse_args(argv)
@@ -75,6 +81,8 @@ def main(argv=None):
             max_monthly_rent=args.max_rent,
             bedrooms=args.bedrooms,
             max_distance_miles=args.max_distance,
+            residents=args.residents,
+            max_per_person_rent=args.max_per_person_rent,
         )
         available = [c for c in EXPORT_COLUMNS if c in matches.columns]
         output.parent.mkdir(parents=True, exist_ok=True)

@@ -33,7 +33,7 @@ is needed. Installation requires network access, subsequent analysis is offline.
 
 The M3 verifier rebuilds in temporary directories and saves evidence to
 `results/m3/validation/`. It checks repeated results, source preservation, fresh
-figures, and six website/Python filtering scenarios. CI performs the same checks
+figures, and nine website/Python filtering scenarios. CI performs the same checks
 and uploads its own evidence instead of replacing committed local measurements.
 
 The committed report is an initial draft for team review. Verify it against the

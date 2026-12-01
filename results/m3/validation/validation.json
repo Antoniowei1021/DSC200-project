@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-01T04:56:40.884695+00:00",
+  "verified_at_utc": "2026-12-01T05:26:18.787869+00:00",
   "all_passed": true,
   "checks": [
     {
@@ -76,6 +76,8 @@
       "detail": {
         "rows": 2690,
         "fields": [
+          "formattedAddress",
+          "city",
           "price",
           "bedrooms",
           "bathrooms",
@@ -148,6 +150,42 @@
           "distance": 5
         },
         "matches": 39
+      }
+    },
+    {
+      "check": "web_python_parity_6",
+      "passed": true,
+      "detail": {
+        "filters": {
+          "residents": 2,
+          "maxPerPerson": 1500,
+          "bedrooms": 1,
+          "distance": 3
+        },
+        "matches": 108
+      }
+    },
+    {
+      "check": "web_python_parity_7",
+      "passed": true,
+      "detail": {
+        "filters": {
+          "residents": 3,
+          "maxPerPerson": 1000
+        },
+        "matches": 1054
+      }
+    },
+    {
+      "check": "web_python_parity_8",
+      "passed": true,
+      "detail": {
+        "filters": {
+          "residents": 2,
+          "maxPerPerson": 1250,
+          "budget": 2300
+        },
+        "matches": 291
       }
     },
     {

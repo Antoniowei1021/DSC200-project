@@ -57,7 +57,7 @@ current executable behavior and tests, not just earlier plans.
 - Use hand-calculable fixtures, an independent SQL filter and standard-library
   medians rather than relying only on checks that repeat the same implementation.
 - Rebuild twice in new directories and compare numerical and processed outputs.
-- Compare six filter scenarios across the Python and browser implementations.
+- Compare nine filter scenarios across the Python and browser implementations.
 - Measure performance on actual and explicitly labeled replicated data; report
   what is excluded from timing and retain every measured repetition.
 - Inspect rendered report pages and website behavior separately from unit tests.
@@ -70,3 +70,13 @@ it is not a verbatim prompt transcript or an assertion that unrecorded teammate
 sessions used no AI. Each teammate should add any other tools and material
 agent failures from their own work before final submission. Students remain
 responsible for understanding the entire project and approving submitted claims.
+
+## Map and shared-rent follow-up
+
+AI assistance implemented the Leaflet map, provider-address display, resident
+assumptions, per-person cap and CSV columns. No new observations were collected.
+New checks cover equal-split arithmetic, invalid inputs, combined bounds, shared
+coordinates and export completeness. The initial expected count of missing-area
+rows in the 108-row example was one; the test failed and independent SQLite
+inspection established two. The expected value was corrected to the source data.
+Manual browser review checks the interface separately from the pure logic tests.

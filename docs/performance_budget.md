@@ -32,3 +32,8 @@ scan rows, approximately O(n). Grouping uses hashes; medians/quantiles can requi
 ordering within groups. SQLite ordering/index creation and sorting can be
 O(n log n). Prepared DataFrames and exports occupy O(n) memory, with additional
 copies. A 10x timing ratio is empirical evidence, not proof of asymptotic cost.
+
+These are offline pipeline measurements. They do not measure interactive map
+rendering, OpenStreetMap tile delivery or concurrent web users. Replication is
+valid for measuring implementation cost, not for increasing the market sample
+size or establishing accuracy on new housing observations.

@@ -48,6 +48,8 @@ def filter_listings(
     max_monthly_rent=None,
     bedrooms=None,
     max_distance_miles=None,
+    residents=None,
+    max_per_person_rent=None,
 ):
     """Return all rental listings matching the supplied optional filters.
 
@@ -59,6 +61,8 @@ def filter_listings(
       within the project's 10-mile UCSD radius, even when distance is omitted.
     - Missing floor area does not remove an otherwise eligible listing.
     - IDs, all columns, and original row order are preserved; input is untouched.
+    - Optional residents adds equal-split estimates, not occupancy verification.
+      A per-person budget requires residents; it combines with total rent by AND.
 
     Parameters are Python/NumPy numeric values or None, *not* strings or bools.
     An upper distance limit over 10 miles is allowed but cannot expand the
@@ -66,6 +70,12 @@ def filter_listings(
     """
     rent_limit = _nonnegative_number(max_monthly_rent, "max_monthly_rent")
     bedroom_limit = _bedroom_count(bedrooms)
+    if residents is not None and (isinstance(residents, bool) or not isinstance(residents, Integral) or residents < 1):
+        raise ValueError("residents must be a positive integer")
+    people = None if residents is None else int(residents)
+    per_person_limit = _nonnegative_number(max_per_person_rent, "max_per_person_rent")
+    if per_person_limit is not None and people is None:
+        raise ValueError("residents is required for a per-person budget")
     distance_limit = _nonnegative_number(max_distance_miles, "max_distance_miles")
 
     if not isinstance(listings, pd.DataFrame):
@@ -96,4 +106,10 @@ def filter_listings(
     if distance_limit is not None:
         mask &= distances.le(distance_limit)
 
-    return listings.loc[mask].copy()
+    if per_person_limit is not None:
+        mask &= (rents / people).le(per_person_limit)
+    result = listings.loc[mask].copy()
+    if people is not None:
+        result["assumed_residents"] = people
+        result["estimated_per_person_monthly_rent_usd"] = rents.loc[mask] / people
+    return result

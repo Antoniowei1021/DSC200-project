@@ -3,11 +3,14 @@ test_cli_no_matches_and_missing_db (test_filtering.FilteringTests.test_cli_no_ma
 test_cli_reads_sqlite_and_exports_csv (test_filtering.FilteringTests.test_cli_reads_sqlite_and_exports_csv) ... ok
 test_input_is_not_mutated_and_output_is_independent (test_filtering.FilteringTests.test_input_is_not_mutated_and_output_is_independent) ... ok
 test_invalid_filter_parameters_raise_clear_errors (test_filtering.FilteringTests.test_invalid_filter_parameters_raise_clear_errors) ... ok
+test_invalid_residents_and_missing_assumption (test_filtering.FilteringTests.test_invalid_residents_and_missing_assumption) ... ok
 test_missing_area_remains_eligible_for_rent_filter (test_filtering.FilteringTests.test_missing_area_remains_eligible_for_rent_filter) ... ok
 test_missing_columns_and_duplicate_ids_raise_errors (test_filtering.FilteringTests.test_missing_columns_and_duplicate_ids_raise_errors) ... ok
 test_no_filters_returns_all_eligible_within_ten_miles (test_filtering.FilteringTests.test_no_filters_returns_all_eligible_within_ten_miles) ... ok
 test_no_matches_returns_empty_frame_with_columns (test_filtering.FilteringTests.test_no_matches_returns_empty_frame_with_columns) ... ok
+test_per_person_estimate_preserves_total_rent (test_filtering.FilteringTests.test_per_person_estimate_preserves_total_rent) ... ok
 test_studio_and_unset_distance (test_filtering.FilteringTests.test_studio_and_unset_distance) ... ok
+test_total_and_per_person_budgets_both_apply (test_filtering.FilteringTests.test_total_and_per_person_budgets_both_apply) ... ok
 test_ft01_data_loading_validation (test_functional.FunctionalTests.test_ft01_data_loading_validation)
 FR-01: frozen database loads without losing IDs or missing-area records. ... ok
 test_ft02_analysis_and_visualization (test_functional.FunctionalTests.test_ft02_analysis_and_visualization)
@@ -29,6 +32,6 @@ test_ut_a3_grouped_medians_ignore_missing_values (test_member_a.MemberAUnitTests
 UT-A3: grouped medians and valid/missing counts match known values. ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 0.611s
+Ran 26 tests in 0.543s
 
 OK
