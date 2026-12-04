@@ -1,5 +1,6 @@
 """Acceptance and failure cases not covered by the original M2 tests."""
 import hashlib
+import os
 import sqlite3
 import statistics
 import tempfile
@@ -39,6 +40,22 @@ class M3AcceptanceTests(unittest.TestCase):
             with self.assertRaises((sqlite3.DatabaseError, pd.errors.DatabaseError)):
                 load_snapshot(path)
             self.assertEqual(path.read_bytes(), before)
+
+        # Exercise actual filesystem denial on the supported macOS/Linux users.
+        if os.name == 'posix' and os.geteuid() != 0:
+            with self.subTest(source='permission_denied'), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / 'unreadable.sqlite'
+                with sqlite3.connect(path) as db:
+                    pd.DataFrame({'id': ['a']}).to_sql('listings', db, index=False)
+                before = path.read_bytes()
+                original_mode = path.stat().st_mode
+                try:
+                    path.chmod(0)
+                    with self.assertRaises(sqlite3.OperationalError):
+                        load_snapshot(path)
+                finally:
+                    path.chmod(original_mode)
+                self.assertEqual(path.read_bytes(), before)
 
     def test_bad_numeric_data_is_flagged_not_silently_deleted(self):
         sample = self.source.iloc[:4].copy()

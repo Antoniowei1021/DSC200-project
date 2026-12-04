@@ -32,6 +32,6 @@ test_ut_a3_grouped_medians_ignore_missing_values (test_member_a.MemberAUnitTests
 UT-A3: grouped medians and valid/missing counts match known values. ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 0.543s
+Ran 26 tests in 0.529s
 
 OK

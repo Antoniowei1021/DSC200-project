@@ -1,4 +1,4 @@
-"""Render the editable Markdown report draft as a compact two-page PDF."""
+"""Render the editable Markdown final report as a compact two-page PDF."""
 import argparse
 import html
 from pathlib import Path
@@ -19,14 +19,14 @@ def inline(text):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--output',type=Path,default=ROOT/'docs/Final_Report_Draft.pdf')
+    p.add_argument('--output',type=Path,default=ROOT/'docs/Final_Report.pdf')
     args=p.parse_args();args.output.parent.mkdir(parents=True,exist_ok=True)
     styles=getSampleStyleSheet()
     styles.add(ParagraphStyle(name='TitleM3',fontName='Helvetica-Bold',fontSize=19,leading=22,spaceAfter=8,textColor=colors.HexColor('#163b50')))
     styles.add(ParagraphStyle(name='HeadingM3',fontName='Helvetica-Bold',fontSize=10.5,leading=13,spaceBefore=9,spaceAfter=5,textColor=colors.HexColor('#163b50')))
     styles.add(ParagraphStyle(name='BodyM3',fontName='Helvetica',fontSize=9.4,leading=13,spaceAfter=6))
     styles.add(ParagraphStyle(name='CellM3',fontName='Helvetica',fontSize=8.5,leading=11))
-    text=(ROOT/'docs/final_report_draft.md').read_text();blocks=text.strip().split('\n\n');story=[]
+    text=(ROOT/'docs/final_report.md').read_text();blocks=text.strip().split('\n\n');story=[]
     for block in blocks:
         if block.startswith('<!-- pagebreak -->'):story.append(PageBreak());continue
         if block.startswith('# '):story.append(Paragraph(inline(block[2:]),styles['TitleM3']));continue
@@ -44,9 +44,9 @@ def main():
     def footer(canvas,doc):
         canvas.setStrokeColor(colors.HexColor('#ccd6dc'));canvas.line(54,43,558,43)
         canvas.setFont('Helvetica',8);canvas.setFillColor(colors.HexColor('#596871'))
-        canvas.drawString(54,30,'DSC 200 | UCSD Rental Atlas | Draft for team review')
+        canvas.drawString(54,30,'DSC 200 | UCSD Rental Atlas | Final report')
         canvas.drawRightString(558,30,str(doc.page))
-    doc=SimpleDocTemplate(str(args.output),pagesize=letter,rightMargin=54,leftMargin=54,topMargin=40,bottomMargin=56,title='UCSD Rental Atlas - M3 Final Report Draft',author='Shuang Liang, Eric Wei, Steve Zhao')
+    doc=SimpleDocTemplate(str(args.output),pagesize=letter,rightMargin=54,leftMargin=54,topMargin=40,bottomMargin=56,title='UCSD Rental Atlas - M3 Final Report',author='Shuang Liang, Eric Wei, Steve Zhao')
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
     print(args.output)
 if __name__=='__main__':main()

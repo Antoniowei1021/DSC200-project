@@ -4,7 +4,7 @@ Rental price analysis near UC San Diego for DSC 200.
 
 ## Final M3 package
 
-- [Final report draft (PDF)](docs/Final_Report_Draft.pdf) and [editable source](docs/final_report_draft.md).
+- [Final report (PDF)](docs/Final_Report.pdf) and [editable source](docs/final_report.md).
 - [Acceptance criteria and scope changes](docs/m3_acceptance.md).
 - [Measured scaling](results/m3/scaling/benchmark.md) and [performance budget](docs/performance_budget.md).
 - [AI assistance and error/verification log](docs/agent_use_log.md).
@@ -36,8 +36,10 @@ The M3 verifier rebuilds in temporary directories and saves evidence to
 figures, and nine website/Python filtering scenarios. CI performs the same checks
 and uploads its own evidence instead of replacing committed local measurements.
 
-The committed report is an initial draft for team review. Verify it against the
-actual submitted M2 PDF, which is not in this repository, before submitting.
+The final report is checked against the repository requirements and the shared
+M2 document. The exact Gradescope upload is not available here; see the evidence
+boundary in `docs/m3_acceptance.md`. Submit the PDF and repository link through
+the course submission system.
 
 ## Frozen dataset
 

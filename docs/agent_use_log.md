@@ -8,18 +8,18 @@ claim that a student manually wrote or reviewed every generated line.
 
 - OpenAI coding assistant: source research, RentCast collection scripts,
   pagination diagnosis, preparation and analysis functions, test fixtures,
-  documentation, project website, M3 automation and the initial final report.
+  documentation, project website, M3 automation and the final report.
   A reliably recorded model/version for each historical session is unavailable.
 - Python, NumPy, pandas and SQLite: data transformation, independent audits,
   descriptive summaries and offline storage. Matplotlib: original figures.
 - unittest: automated correctness and failure tests. Node.js: browser-filter
   parity checks. Git/GitHub: version history and Linux CI.
-- ReportLab: repeatable rendering of the report draft to PDF.
+- ReportLab: repeatable rendering of the report to PDF.
 
 No AI was used to generate new housing observations or fill missing rent/area
 values. No additional RentCast requests were made during M3 finalization.
-Credentials are excluded from the repository and website. The first report
-wording is AI-assisted and needs the team's review; the team's personal
+Credentials are excluded from the repository and website. The report
+wording is AI-assisted; the team's personal
 reflections, peer assessments and oral answers remain its own work.
 
 ## Concrete agent errors and how they were detected
@@ -80,3 +80,24 @@ coordinates and export completeness. The initial expected count of missing-area
 rows in the 108-row example was one; the test failed and independent SQLite
 inspection established two. The expected value was corrected to the source data.
 Manual browser review checks the interface separately from the pure logic tests.
+
+## Teammate disclosure status checked on December 4
+
+The shared M2 document's Steve Zhao reflection reports using an AI coding agent
+for parts of his code and reviewing its changes. It also describes the risk of
+an agent changing constraints or boundary conditions. This is a self-reported
+account, not an independently reconstructed incident: the tool name, affected
+code, and exact correction are not specified there. Steve should add the tool,
+task, and verification details for any assistance not already captured above.
+
+Eric Wei's M2 reflection discusses requirements and UML diagrams but does not
+state whether AI was used. No inference of AI use or non-use is made. Eric should
+add any unlogged assistance if applicable. The rubric requires a project-level
+tools/tasks/error record, not a separate essay from every member; existing
+verified error cases already appear above. No additional use should be invented.
+
+The report was finalized on December 4 with the names Shuang Liang, Eric Wei,
+and Steve Zhao. AI assisted the final requirement comparison, the permission-
+denied test subcase, removal of draft labels, and PDF generation. This entry does
+not claim that teammate disclosures have been confirmed or that the course
+submission has been uploaded.

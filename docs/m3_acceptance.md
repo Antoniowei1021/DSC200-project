@@ -1,9 +1,11 @@
 # M3 acceptance evidence and scope changes
 
-Baseline: the committed M2 requirements in `docs/member_B_requirements.md`,
-with the introduction in `docs/member_C_Introduction.md`. The final submitted
-M2 PDF is not stored in this repository; this traceability uses the available
-repository specification. The team should check that its submitted copy matches.
+Baseline: `docs/member_B_requirements.md`, `docs/member_C_Introduction.md`, and
+the [shared M2 project update](https://docs.google.com/document/d/1yOeI1YR6XfnV4kS1jKL_88_pcYkUbKdu9lHa3w7GS6U/edit),
+reviewed on December 4, 2026. The shared document explicitly selects FR-01 to
+FR-03 and NFR-01 to NFR-03 for grading; the criteria below cover those requirements.
+The exact Gradescope-uploaded PDF is unavailable, so this does not attest that
+the shared document is byte-identical to the submitted file.
 
 ## Functional requirements
 
@@ -28,7 +30,7 @@ repository specification. The team should check that its submitted copy matches.
 | NFR-02 AC-1: preserve source hashes | All frozen file hashes compared before and after both builds; baseline checksums and SQLite integrity also verified. |
 | NFR-02 AC-2: separate outputs | Derived data go to `data/processed/` or temporary directories; scripts reject destinations inside the frozen directory. |
 | NFR-03 AC-1: predictable invalid input errors | `test_invalid_filter_parameters_raise_clear_errors` plus existing CLI failure/empty-result tests. |
-| NFR-03 AC-2: stop on inaccessible/corrupt data | Missing-source FT-03; M3 corrupt-database test; checksum validation before analysis. No new frozen database is silently created. |
+| NFR-03 AC-2: stop on inaccessible/corrupt data | Missing-source FT-03; M3 corrupt-database and filesystem-permission-denied subcases; checksum validation before analysis. No new frozen database is silently created. |
 
 The current suite has 26 Python unit/functional test methods and 8 Node.js
 browser-logic scenarios. The M3 verifier performs 23 additional
@@ -61,8 +63,8 @@ not introduce row loss or many-to-many expansion.
 ## M3 submission package
 
 Submit the repository link and the team-reviewed report PDF on Gradescope.
-`Final_Report_Draft.pdf` is the first draft, not a claim that the team has approved
-or submitted it. CI is in `.github/workflows/ci.yml`; each run uploads its own
+`Final_Report.pdf` is the finalized report artifact; generating or committing it
+does not submit it to Gradescope. CI is in `.github/workflows/ci.yml`; each run uploads its own
 validation, scaling and report artifacts. Committed evidence is from the local
 run; the Actions page records the independent Linux run and its exact commit.
 
@@ -86,3 +88,21 @@ Individual interviews and peer evaluations are separate student responsibilities
 - Leaflet is local; OpenStreetMap tiles require network access. Offline numerical
   reproduction remains supported. Pipeline scaling measurements do not measure
   browser map rendering, tile throughput or concurrent-user load.
+
+## December 4 review against the shared M2 document
+
+- The shared M2 introduction already specifies RentCast. Zillow, Apartments.com
+  and Census were earlier candidate sources, not an unfulfilled M2 collection
+  requirement. Its functional and non-functional criteria match the mapping above.
+- Real-data filtering is checked against independent SQL (108 matches), and all
+  nine Python/website scenarios agree. The bedroom/distance figures and geographic
+  visualizations fulfill the three-visualization target. ZIP and unit-size
+  comparisons are retained in `results/member_a/rent_by_zip.json` and the bedroom/
+  rent-per-square-foot summaries; no longitudinal trend inference is claimed.
+- Local reconstruction and Linux CI provide cross-environment evidence against
+  the committed numeric summaries. Corrupt-database and actual file-permission
+  denial are covered by the M3 failure test on ordinary macOS/Linux users.
+- The three UML images are present in `docs/`. The shared M2 document still has
+  placeholder wording around its diagrams; it was not rewritten during M3 review.
+- No additional unmet feature was identified in the reviewed requirements.
+  Teammates still need to verify any AI sessions not documented in this repository.
